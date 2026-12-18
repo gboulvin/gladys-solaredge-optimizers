@@ -12,6 +12,20 @@ the notes of the version's GitHub Release.
 
 ### Added
 
+- One device per SolarEdge optimizer (power, panel and optimizer voltage, current, lifetime energy), read from the SolarEdge monitoring portal (cloud) with the site ID and portal login.
+- `optimizer_offline` scene trigger, `refresh_optimizers` scene action and `site_overview` dashboard widget.
+- "Test the connection" action, descriptions and texts in English, French, German and Spanish, documentation and cover image.
+
+### Changed
+
+- Kept `@gladysassistant/integration-sdk` at its latest version (0.16.1).
+
+### Removed
+
+- The template's demo devices, weather provider, scene examples and demo widget.
+
+### Added
+
 - First version of the SolarEdge Optimizers integration, created from the Gladys JavaScript template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-solaredge-optimizers/commits/main

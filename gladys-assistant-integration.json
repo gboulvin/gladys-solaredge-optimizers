@@ -4,176 +4,257 @@
   "name": "SolarEdge Optimizers",
   "description": {
     "en": "Per-optimizer SolarEdge data: power, voltage, current, energy of each panel",
-    "fr": "Intégration SolarEdge Optimizers pour Gladys Assistant.",
-    "de": "SolarEdge Optimizers-Integration für Gladys Assistant.",
-    "es": "Integración de SolarEdge Optimizers para Gladys Assistant."
+    "fr": "Données SolarEdge par optimiseur : puissance, tension, courant, énergie de chaque panneau",
+    "de": "SolarEdge-Daten je Optimierer: Leistung, Spannung, Strom, Energie jedes Moduls",
+    "es": "Datos SolarEdge por optimizador: potencia, tensión, corriente y energía de cada panel"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-solaredge-optimizers:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-solaredge-optimizers/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Use the site ID and the login you use on the SolarEdge monitoring portal (the ID is in the portal URL). Optimizer data is read from the portal, refreshed about every 15 minutes.",
+        "fr": "Utilisez l'ID du site et l'identifiant du portail de monitoring SolarEdge (l'ID figure dans l'URL du portail). Les données viennent du portail, rafraîchies environ toutes les 15 minutes.",
+        "de": "Verwenden Sie Anlagen-ID und Login des SolarEdge-Monitoring-Portals (die ID steht in der Portal-URL). Die Daten stammen vom Portal und werden etwa alle 15 Minuten aktualisiert.",
+        "es": "Use el ID de la planta y el usuario del portal de monitorización de SolarEdge (el ID está en la URL del portal). Los datos vienen del portal y se actualizan cada 15 minutos aprox."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://monitoring.solaredge.com",
+          "label": {
+            "en": "SolarEdge monitoring portal",
+            "fr": "Portail SolarEdge",
+            "de": "SolarEdge-Portal",
+            "es": "Portal de SolarEdge"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "site_id",
+      "type": "string",
+      "label": {
+        "en": "Site ID",
+        "fr": "ID du site",
+        "de": "Anlagen-ID",
+        "es": "ID de la planta"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Number found in the monitoring portal URL.",
+        "fr": "Numéro présent dans l'URL du portail.",
+        "de": "Nummer aus der URL des Portals.",
+        "es": "Número que aparece en la URL del portal."
+      },
+      "placeholder": {
+        "en": "e.g. 1234567",
+        "fr": "ex. 1234567",
+        "de": "z. B. 1234567",
+        "es": "p. ej. 1234567"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "Portal login",
+        "fr": "Identifiant du portail",
+        "de": "Portal-Login",
+        "es": "Usuario del portal"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "placeholder": {
+        "en": "e.g. name@example.com",
+        "fr": "ex. nom@exemple.fr",
+        "de": "z. B. name@beispiel.de",
+        "es": "p. ej. nombre@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Portal password",
+        "fr": "Mot de passe du portail",
+        "de": "Portal-Passwort",
+        "es": "Contraseña del portal"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often each optimizer is read, in seconds (5 minutes minimum).",
+        "fr": "Fréquence de lecture de chaque optimiseur, en secondes (5 minutes minimum).",
+        "de": "Wie oft jeder Optimierer gelesen wird, in Sekunden (mindestens 5 Minuten).",
+        "es": "Frecuencia de lectura de cada optimizador, en segundos (5 minutos mínimo)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
+      "default": 900,
+      "min": 300,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 60
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "optimizer_offline",
+      "label": {
+        "en": "Optimizer offline",
+        "fr": "Optimiseur hors ligne",
+        "de": "Optimierer offline",
+        "es": "Optimizador sin conexión"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "An optimizer sent no measurement for over an hour (shading, fault, night).",
+        "fr": "Un optimiseur n'a envoyé aucune mesure depuis plus d'une heure (ombre, panne, nuit).",
+        "de": "Ein Optimierer hat seit über einer Stunde keine Messung gesendet.",
+        "es": "Un optimizador no envía mediciones desde hace más de una hora."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Optimizer",
+            "fr": "Optimiseur",
+            "de": "Optimierer",
+            "es": "Optimizador"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Optimizer name",
+            "fr": "Nom de l'optimiseur",
+            "de": "Name des Optimierers",
+            "es": "Nombre del optimizador"
+          }
+        },
+        {
+          "key": "serial_number",
+          "type": "string",
+          "label": {
+            "en": "Serial number",
+            "fr": "Numéro de série",
+            "de": "Seriennummer",
+            "es": "Número de serie"
+          }
+        },
+        {
+          "key": "last_measurement",
+          "type": "string",
+          "label": {
+            "en": "Last measurement",
+            "fr": "Dernière mesure",
+            "de": "Letzte Messung",
+            "es": "Última medición"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_optimizers",
+      "label": {
+        "en": "Refresh the optimizers",
+        "fr": "Actualiser les optimiseurs",
+        "de": "Optimierer aktualisieren",
+        "es": "Actualizar los optimizadores"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read every optimizer of the site now.",
+        "fr": "Lit tous les optimiseurs du site maintenant.",
+        "de": "Liest jetzt alle Optimierer der Anlage.",
+        "es": "Lee ahora todos los optimizadores de la planta."
+      },
+      "timeout_seconds": 120,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "optimizers",
+          "type": "number",
+          "label": {
+            "en": "Optimizers found",
+            "fr": "Optimiseurs trouvés",
+            "de": "Gefundene Optimierer",
+            "es": "Optimizadores encontrados"
+          }
+        },
+        {
+          "key": "updated",
+          "type": "number",
+          "label": {
+            "en": "Optimizers updated",
+            "fr": "Optimiseurs mis à jour",
+            "de": "Aktualisierte Optimierer",
+            "es": "Optimizadores actualizados"
+          }
+        },
+        {
+          "key": "failed",
+          "type": "number",
+          "label": {
+            "en": "Readings failed",
+            "fr": "Lectures en échec",
+            "de": "Fehlgeschlagene Lesungen",
+            "es": "Lecturas fallidas"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "site_overview",
+      "label": {
+        "en": "Solar production",
+        "fr": "Production solaire",
+        "de": "Solarproduktion",
+        "es": "Producción solar"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Total power, optimizers online and best panel.",
+        "fr": "Puissance totale, optimiseurs en ligne et meilleur panneau.",
+        "de": "Gesamtleistung, Optimierer online und bestes Modul.",
+        "es": "Potencia total, optimizadores en línea y mejor panel."
+      },
+      "icon": "sun",
+      "action_timeout_seconds": 120
     }
   ]
 }
