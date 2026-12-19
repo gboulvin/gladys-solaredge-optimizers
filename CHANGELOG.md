@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-19
+
 ### Added
 
 - One device per SolarEdge optimizer (power, panel and optimizer voltage, current, lifetime energy), read from the SolarEdge monitoring portal (cloud) with the site ID and portal login.
@@ -28,4 +30,5 @@ the notes of the version's GitHub Release.
 
 - First version of the SolarEdge Optimizers integration, created from the Gladys JavaScript template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-solaredge-optimizers/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-solaredge-optimizers/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-solaredge-optimizers/releases/tag/v1.1.0
