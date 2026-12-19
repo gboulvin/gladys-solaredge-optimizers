@@ -1,6 +1,6 @@
 # SolarEdge Optimizers
 
-Per-optimizer SolarEdge data: power, voltage, current, energy of each panel
+Per-optimizer SolarEdge data: power, voltage, current and energy of each solar panel.
 
 ## Installation
 
@@ -10,12 +10,24 @@ Per-optimizer SolarEdge data: power, voltage, current, energy of each panel
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and fill in:
+
+- **Site ID**: the number in the URL of your [SolarEdge monitoring portal](https://monitoring.solaredge.com) site;
+- **Portal login** and **password**: the ones you use on that portal;
+- **Refresh interval**: how often each optimizer is read (5 minutes minimum, 15 by default: the portal itself refreshes about every 15 minutes).
+
+Use **Test the connection** to check the login: it reports how many optimizers were found. The integration reads the monitoring portal (cloud) like the Home Assistant integration it reproduces: it is not the official SolarEdge API, which has no per-optimizer data.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Open the discovery screen of the integration: one device is offered per optimizer (per solar panel), with **power** (W), **panel voltage** and **optimizer voltage** (V), **current** (A) and **lifetime energy** (kWh). Add them to your dashboards and use them in scenes. An optimizer without any measurement for over an hour is considered offline: its live values read 0, like in Home Assistant.
+
+## Scenes and dashboards
+
+- **Trigger** _Optimizer offline_: fired once when an optimizer stops reporting for over an hour (filter on one optimizer; variables: name, serial number, last measurement).
+- **Action** _Refresh the optimizers_: reads every optimizer now (outputs: optimizers found, updated, failed).
+- **Widget** _Solar production_: total power, optimizers online, best panel, and a refresh button.
 
 ## Help
 
-A question or a problem? Ask on the [Gladys community forum](https://community.gladysassistant.com) or open an issue on the [GitHub repository](https://github.com/gboulvin/gladys-solaredge-optimizers/issues).
+Question or problem? Ask on the [Gladys community forum](https://community.gladysassistant.com) or open an issue on the [GitHub repository](https://github.com/gboulvin/gladys-solaredge-optimizers/issues).

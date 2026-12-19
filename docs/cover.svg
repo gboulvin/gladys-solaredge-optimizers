@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c3f6e"/>
+      <stop offset="1" stop-color="#0d1f3a"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f6db5"/>
+      <stop offset="1" stop-color="#173a6a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <g stroke="#ffb400" stroke-width="10" stroke-linecap="round">
+    <circle cx="650" cy="110" r="38" fill="#ffb400" stroke="none"/>
+    <path d="M650 40v14M650 166v14M580 110h14M706 110h14M600 60l10 10M690 150l10 10M700 60l-10 10M610 150l-10 10"/>
+  </g>
+  <g transform="translate(110 215) skewX(-12)">
+    <rect width="580" height="190" rx="10" fill="url(#panel)" stroke="#9cc4f0" stroke-width="4"/>
+    <g stroke="#9cc4f0" stroke-width="3" opacity="0.7">
+      <path d="M145 0v190M290 0v190M435 0v190M0 63h580M0 126h580"/>
+    </g>
+    <g fill="#ffb400">
+      <rect x="62" y="24" width="22" height="14" rx="3"/>
+      <rect x="207" y="24" width="22" height="14" rx="3"/>
+      <rect x="352" y="24" width="22" height="14" rx="3"/>
+      <rect x="497" y="24" width="22" height="14" rx="3"/>
+    </g>
+  </g>
+  <text x="400" y="460" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" font-size="50" fill="#ffffff">SolarEdge Optimizers</text>
+  <text x="400" y="500" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" fill="#ffb400">power · voltage · current · energy</text>
+</svg>
